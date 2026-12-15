@@ -1,0 +1,37 @@
+{
+  "name": "gaming-mini",
+  "description": "Versi ringkas untuk server game kecil",
+  "autoRole": "Member",
+  "roles": [
+    { "name": "Admin", "color": "#e74c3c", "hoist": true, "permissions": ["Administrator"] },
+    { "name": "Member", "color": "#3498db" }
+  ],
+  "categories": [
+    {
+      "name": "╰┈➤ Info",
+      "readonly": true,
+      "channels": [
+        { "type": "text", "name": "📢・pengumuman" },
+        { "type": "text", "name": "👋・portal", "purpose": "welcome" },
+        { "type": "text", "name": "📜・aturan" }
+      ]
+    },
+    {
+      "name": "╰┈➤ Ngobrol",
+      "channels": [
+        { "type": "text", "name": "💬・chat" },
+        { "type": "text", "name": "🎮・cari-teman-main" },
+        { "type": "text", "name": "😋・meme" }
+      ]
+    },
+    {
+      "name": "╰┈➤ Voice",
+      "channels": [
+        { "type": "voice", "name": "🔊・Lobby" },
+        { "type": "voice", "name": "🎮・Squad 1" },
+        { "type": "voice", "name": "🎮・Squad 2" },
+        { "type": "voice", "name": "💤・AFK" }
+      ]
+    }
+  ]
+}

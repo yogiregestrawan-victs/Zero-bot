@@ -1,0 +1,377 @@
+{
+  "name": "komunitas-v2",
+  "description": "Versi optimal: pemisahan ketat channel bot otomatis (readonly) vs obrolan manual, ping roles, dan struktur padat",
+  "autoRole": "Member",
+  "roles": [
+    {
+      "name": "Admin",
+      "color": "#e74c3c",
+      "hoist": true,
+      "permissions": [
+        "Administrator"
+      ]
+    },
+    {
+      "name": "Moderator",
+      "color": "#e67e22",
+      "hoist": true,
+      "permissions": [
+        "KickMembers",
+        "BanMembers",
+        "ManageMessages",
+        "ModerateMembers",
+        "ManageNicknames"
+      ]
+    },
+    {
+      "name": "Member",
+      "color": "#3498db"
+    },
+    {
+      "name": "Anak Desa",
+      "color": "#27ae60",
+      "self": true
+    },
+    {
+      "name": "Anak Kota",
+      "color": "#7f8c8d",
+      "self": true
+    },
+    {
+      "name": "Pecinta Anime",
+      "color": "#e91e63",
+      "self": true
+    },
+    {
+      "name": "Gamer",
+      "color": "#9b59b6",
+      "self": true
+    },
+    {
+      "name": "Pecinta Film",
+      "color": "#f1c40f",
+      "self": true
+    },
+    {
+      "name": "Pecinta Musik",
+      "color": "#1abc9c",
+      "self": true
+    },
+    {
+      "name": "Info Film",
+      "color": "#e84393",
+      "self": true,
+      "mentionable": false
+    },
+    {
+      "name": "Info Gratisan",
+      "color": "#00b894",
+      "self": true,
+      "mentionable": false
+    },
+    {
+      "name": "Mabar",
+      "color": "#6c5ce7",
+      "self": true,
+      "mentionable": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "╰┈➤ Server Stats",
+      "title": "📊 Statistik Server",
+      "locked": true,
+      "about": "Jumlah anggota server yang diperbarui otomatis oleh bot setiap beberapa menit.",
+      "channels": [
+        {
+          "type": "voice",
+          "name": "👥・Semua: {n}",
+          "stat": "all"
+        },
+        {
+          "type": "voice",
+          "name": "😄・Manusia: {n}",
+          "stat": "humans"
+        },
+        {
+          "type": "voice",
+          "name": "🤖・Bot: {n}",
+          "stat": "bots"
+        }
+      ]
+    },
+    {
+      "name": "╰┈➤ Selamat Datang",
+      "title": "👋 Selamat Datang",
+      "readonly": true,
+      "about": "Titik awal anggota baru. Semua ruangan di kategori ini hanya untuk dibaca atau menggunakan tombol interaktif.",
+      "channels": [
+        {
+          "type": "announcement",
+          "name": "📢・pengumuman",
+          "desc": "Kabar penting dan update resmi dari admin.",
+          "intro": "📢 **Papan Pengumuman**\nInfo acara, aturan baru, atau pembaruan server dari admin.\n\n✅ Bisa: membaca dan memberi reaksi emoji.\n❌ Tidak bisa: mengirim pesan.\n\n💡 Nyalakan notifikasi channel ini (ikon lonceng 🔔) agar tidak ketinggalan info penting."
+        },
+        {
+          "type": "text",
+          "name": "🚪・pintu-masuk",
+          "desc": "Bot menyapa setiap anggota baru yang bergabung.",
+          "intro": "👋 **Selamat datang di tongkrongan!**\nSetiap ada anggota baru, bot akan menyapa otomatis di sini.\n\n**Langkah pertama:**\n1️⃣ Baca {aturan}\n2️⃣ Ambil role & notifikasi di {pilih_role}\n3️⃣ Cek daftar ruangan di {peta_server}\n4️⃣ Perkenalan di {kenalan}",
+          "purpose": "welcome"
+        },
+        {
+          "type": "text",
+          "name": "📜・aturan",
+          "desc": "5 aturan dasar agar server tetap nyaman.",
+          "intro": "📜 **Aturan Tongkrongan**\n1️⃣ **Sopan.** Bicara baik-baik seperti ke teman sendiri.\n2️⃣ **Dilarang menghina.** Tidak ada ejekan terkait SARA, fisik, atau privasi.\n3️⃣ **Dilarang spam.** Tidak mengirim pesan berulang atau promosi tanpa izin.\n4️⃣ **Konten aman.** Dilarang mengirim konten dewasa, kekerasan, atau link mencurigakan.\n5️⃣ **Gunakan ruangan sesuai fungsinya.** Foto harian/makanan ke {galeri}, meme & klip ke {meme}.\n\n⚠️ Pelanggaran berujung: peringatan → timeout → kick/ban.\n🛡️ Ada masalah atau ingin melapor secara privat? Buka tiket di {bantuan_lapor}.",
+          "key": "aturan"
+        },
+        {
+          "type": "text",
+          "name": "✨・pilih-role",
+          "desc": "Ambil role minat dan role notifikasi (ping) dengan satu klik.",
+          "intro": "✨ **Pilih Role & Notifikasi**\nTekan tombol di bawah untuk memasang atau melepas role kapan saja.\n\n**Identitas & Minat:**\n🌾 **Anak Desa** · 🏙️ **Anak Kota**\n🎌 **Pecinta Anime** · 🎮 **Gamer** · 🎬 **Pecinta Film** · 🎵 **Pecinta Musik**\n\n**Notifikasi (Ping Roles):**\n🍿 **Info Film** — dapat notif saat bot merilis jadwal bioskop terbaru\n🎁 **Info Gratisan** — dapat notif saat ada game/aplikasi gratis\n🤝 **Mabar** — bisa di-tag teman yang sedang mencari party main game",
+          "roleMenu": true,
+          "key": "pilih_role"
+        },
+        {
+          "type": "text",
+          "name": "🧭・peta-server",
+          "desc": "Daftar seluruh ruangan dan fungsinya.",
+          "intro": "🗺️ **Peta Server**\nKlik nama ruangan berwarna biru untuk langsung berpindah.\n`#` = ruang teks · 🔊 = ruang suara",
+          "guide": true,
+          "key": "peta_server"
+        },
+        {
+          "type": "text",
+          "name": "🎫・bantuan-lapor",
+          "desc": "Buat tiket privat ke Admin/Moderator untuk bertanya atau melapor.",
+          "intro": "🎫 **Bantuan & Laporan Privat**\nButuh bantuan atau ingin melaporkan pelanggaran tanpa diketahui member lain?\n\n🔒 Gunakan tombol **Buat Tiket** di bawah (dipasang via Ticket Tool atau modul tiket ZeroBot) untuk membuka ruang obrolan privat langsung bersama Staff.",
+          "key": "bantuan_lapor"
+        }
+      ]
+    },
+    {
+      "name": "╰┈➤ Info Otomatis",
+      "title": "📡 Info Otomatis (Bot)",
+      "readonly": true,
+      "about": "Papan informasi otomatis yang diisi oleh bot. Diskusi dilakukan di ruang hobi terkait atau lewat Thread.",
+      "channels": [
+        {
+          "type": "text",
+          "name": "🍿・film-bioskop",
+          "desc": "Jadwal film yang sedang dan akan tayang di bioskop Indonesia (diisi otomatis oleh bot).",
+          "intro": "🍿 **Jadwal Film Bioskop (Auto-Feed)**\nBot akan memposting info film terbaru & akan tayang di bioskop Indonesia (poster, sinopsis, tanggal rilis) secara otomatis.\n\n🔔 Ambil role **Info Film** di {pilih_role} untuk notifikasi.\n💬 Ingin membahas filmnya? Lanjut ke {film} atau buat Thread di postingan bot.",
+          "key": "film_bioskop"
+        },
+        {
+          "type": "text",
+          "name": "🎁・gratisan",
+          "desc": "Notifikasi otomatis game dan aplikasi gratis (Epic Games, Steam, dll).",
+          "intro": "🎁 **Info Game & Aplikasi Gratis (Auto-Feed)**\nBot otomatis membagikan info game/aplikasi yang sedang gratis 100% dari platform resmi.\n\n🔔 Ambil role **Info Gratisan** di {pilih_role} agar tidak telat klaim.\n💬 Diskusi gamenya di {game}.",
+          "key": "gratisan"
+        },
+        {
+          "type": "text",
+          "name": "📺・rilis-anime",
+          "desc": "Notifikasi otomatis saat episode anime terbaru tayang.",
+          "intro": "📺 **Update Rilis Anime (Auto-Feed)**\nNotifikasi otomatis jadwal tayang episode anime terbaru.\n\n💬 Bahas episodenya di {anime} (jangan lupa tutup spoiler dengan `||teks||`).",
+          "key": "rilis_anime"
+        }
+      ]
+    },
+    {
+      "name": "╰┈➤ Ngobrol Santai",
+      "title": "💬 Ngobrol Santai",
+      "about": "Ruang interaksi harian untuk semua anggota.",
+      "channels": [
+        {
+          "type": "text",
+          "name": "💬・obrolan-santai",
+          "desc": "Ruang ngobrol utama bebas topik.",
+          "intro": "💬 **Obrolan Santai**\nRuang ngobrol utama. Bebas bahas kegiatan hari ini, tanya kabar, atau sekadar nongkrong.",
+          "key": "obrolan"
+        },
+        {
+          "type": "text",
+          "name": "👋・kenalan",
+          "desc": "Perkenalan diri untuk anggota baru.",
+          "intro": "👋 **Ruang Kenalan**\nBaru gabung? Perkenalkan dirimu pakai format singkat ini:\n\n```\nNama panggilan   :\nAsal (desa/kota) :\nMinat / hobi     :\nSalam            :\n```",
+          "key": "kenalan"
+        },
+        {
+          "type": "text",
+          "name": "📸・galeri-harian",
+          "desc": "Berbagi foto harian: makanan, pemandangan, hewan, atau kegiatan.",
+          "intro": "📸 **Galeri Harian & Kuliner**\nTempat kirim foto makanan, minuman, pemandangan, hewan peliharaan, atau kegiatan hari ini.\n\n⚠️ Jangan mengunggah foto orang lain tanpa izin.",
+          "key": "galeri"
+        },
+        {
+          "type": "text",
+          "name": "😹・meme-dan-klip",
+          "desc": "Meme, gambar lucu, dan klip video seru dari YouTube/TikTok.",
+          "intro": "😹 **Meme & Klip Seru**\nKirim meme, stiker, atau link video pendek yang lucu dan menarik.\n\n❌ Dilarang konten ofensif, SARA, atau NSFW.",
+          "key": "meme"
+        },
+        {
+          "type": "text",
+          "name": "🫂・curhat",
+          "desc": "Ruang aman untuk bercerita dan saling mendukung.",
+          "intro": "🫂 **Ruang Curhat**\nMau cerita atau butuh teman dengar? Tulis di sini.\n\n🤝 Yang membaca: dengarkan dengan empati, dilarang mengejek atau menyebarkan cerita ke luar server.\n⚠️ Untuk kondisi berat, tetap cari dukungan orang terdekat atau tenaga profesional."
+        },
+        {
+          "type": "forum",
+          "name": "🧠・tanya-jawab",
+          "desc": "Forum tanya-jawab terstruktur. Satu post untuk satu topik.",
+          "topic": "Klik 'New Post', tulis judul pertanyaan yang jelas, lalu jelaskan detailnya. Satu post = satu pertanyaan."
+        },
+        {
+          "type": "text",
+          "name": "💡・saran-server",
+          "desc": "Usulkan fitur bot, event, channel, atau perbaikan server.",
+          "intro": "💡 **Kotak Saran Server**\nPunya ide untuk server, event, atau fitur bot? Tulis di sini.\n\n👍 Beri reaksi pada saran yang kamu setujui agar admin tahu prioritasnya.",
+          "key": "saran_server"
+        }
+      ]
+    },
+    {
+      "name": "╰┈➤ Hobi & Hiburan",
+      "title": "🎌 Hobi & Hiburan",
+      "about": "Diskusi khusus minat: anime, game, film, musik, dan karya.",
+      "channels": [
+        {
+          "type": "text",
+          "name": "🎌・anime-manga",
+          "desc": "Diskusi anime, manga, karakter favorit, dan rekomendasi.",
+          "intro": "🎌 **Anime & Manga**\nBahas anime, manga, dan minta rekomendasi di sini.\n\n⚠️ Wajib tutup spoiler dengan `||spoiler di sini||`.",
+          "key": "anime"
+        },
+        {
+          "type": "text",
+          "name": "🎮・obrolan-game",
+          "desc": "Diskusi game HP, PC, dan konsol.",
+          "intro": "🎮 **Obrolan Game**\nBahas update game, build, tips, atau cerita seru saat main game apa pun.",
+          "key": "game"
+        },
+        {
+          "type": "text",
+          "name": "🤝・cari-teman-main",
+          "desc": "Cari party untuk mabar (bisa tag role Mabar).",
+          "intro": "🤝 **Cari Teman Main**\nMau mabar? Tag `@Mabar` dan isi format singkat ini:\n\n```\nGame        :\nJam main    :\nSlot kosong :\nMode        : Santai / Ranked\n```\nLalu masuk ke ruang suara atau buat room sendiri di {buat_ruangan}.",
+          "key": "mabar"
+        },
+        {
+          "type": "text",
+          "name": "🎬・film-series",
+          "desc": "Review dan diskusi film bioskop, series, dan drama.",
+          "intro": "🎬 **Film & Series**\nReview tontonan, minta rekomendasi, atau bahas film terbaru dari {film_bioskop}.\n\n⚠️ Wajib tutup spoiler dengan `||spoiler di sini||`.",
+          "key": "film"
+        },
+        {
+          "type": "text",
+          "name": "🎵・musik",
+          "desc": "Berbagi rekomendasi lagu dan playlist.",
+          "intro": "🎵 **Musik**\nBagikan lagu atau playlist favoritmu (YouTube/Spotify).\n\nℹ️ Untuk memutar lagu di voice channel, gunakan {minta_lagu}.",
+          "key": "musik"
+        },
+        {
+          "type": "text",
+          "name": "🎨・karya-kita",
+          "desc": "Pamerkan karya sendiri: gambar, desain, video, tulisan, atau proyek.",
+          "intro": "🎨 **Karya Kita**\nPamerkan karya orisinalmu sendiri di sini. Berikan feedback yang membangun untuk karya teman lain."
+        },
+        {
+          "type": "text",
+          "name": "😁・bahan-sticker",
+          "desc": "Usulkan gambar lucu untuk dijadikan stiker/emoji server.",
+          "intro": "😁 **Bahan Stiker & Emoji**\nKirim satu gambar per pesan (ekspresi jelas, bukan foto orang tanpa izin). Gambar dengan reaksi terbanyak akan dimasukkan sebagai stiker server."
+        }
+      ]
+    },
+    {
+      "name": "╰┈➤ Voice & Musik",
+      "title": "🔊 Voice & Musik",
+      "about": "Ruang obrolan suara. Gunakan fitur chat bawaan di dalam voice channel jika tidak bisa menyalakan mic.",
+      "channels": [
+        {
+          "type": "text",
+          "name": "🎵・minta-lagu",
+          "desc": "Perintah khusus bot musik untuk memutar lagu di ruang suara.",
+          "intro": "🎵 **Minta Lagu**\nMasuk ke ruang suara terlebih dahulu, lalu ketik perintah bot musik di sini (contoh: `/play judul lagu`).",
+          "key": "minta_lagu"
+        },
+        {
+          "type": "voice",
+          "name": "➕・Buat Ruangan",
+          "desc": "Masuk ke sini untuk membuat ruang suara pribadi sementara (otomatis terhapus saat kosong).",
+          "key": "buat_ruangan"
+        },
+        {
+          "type": "voice",
+          "name": "😌・Santai",
+          "desc": "Ruang suara utama untuk nongkrong santai."
+        },
+        {
+          "type": "voice",
+          "name": "🎮・Main Bareng",
+          "desc": "Ruang suara untuk mabar. Kalau penuh, buat room baru lewat ➕ Buat Ruangan."
+        },
+        {
+          "type": "stage",
+          "name": "🏫・Aula",
+          "desc": "Untuk acara, nobar, atau diskusi terarah (angkat tangan ✋ untuk bicara)."
+        },
+        {
+          "type": "voice",
+          "name": "💤・Dunia Mimpi",
+          "desc": "Ruang AFK bagi yang sedang tidak aktif sementara."
+        }
+      ]
+    },
+    {
+      "name": "╰┈➤ Main Bot",
+      "title": "🤖 Main Bot",
+      "about": "Area khusus bermain dan mencoba perintah bot agar ruang obrolan utama tetap rapi.",
+      "channels": [
+        {
+          "type": "text",
+          "name": "🤖・perintah-bot",
+          "desc": "Tempat mengetik perintah bot umum (cek profil, level, dll).",
+          "intro": "🤖 **Perintah Bot**\nGunakan ruangan ini untuk menjalankan perintah bot umum (`/`) agar tidak mengganggu obrolan lain."
+        },
+        {
+          "type": "text",
+          "name": "🎲・mini-game",
+          "desc": "Main bareng bot mini-game (Sambung Kata, Tebak Gambar, dll).",
+          "intro": "🎲 **Mini-Game**\nArea main game santai bersama bot (Sambung Kata, Tebak-tebakan, Trivia). Ketik `/` untuk melihat permainan yang tersedia."
+        },
+        {
+          "type": "text",
+          "name": "👾・mudae",
+          "desc": "Game gacha dan koleksi karakter anime ($help untuk panduan).",
+          "intro": "👾 **Mudae**\n• `$help` untuk panduan\n• `$wa` / `$ha` untuk roll karakter\n• Klik reaksi untuk klaim karakter."
+        }
+      ]
+    },
+    {
+      "name": "╰┈➤ Staff",
+      "private": [
+        "Admin",
+        "Moderator"
+      ],
+      "channels": [
+        {
+          "type": "text",
+          "name": "🔒・staff-chat",
+          "desc": "Koordinasi internal Admin dan Moderator."
+        },
+        {
+          "type": "text",
+          "name": "📋・mod-log",
+          "desc": "Log otomatis moderasi, pesan dihapus/diedit, dan keluar-masuk member.",
+          "key": "mod_log"
+        }
+      ]
+    }
+  ]
+}

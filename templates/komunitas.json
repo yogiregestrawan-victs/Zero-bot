@@ -1,0 +1,365 @@
+{
+  "name": "komunitas",
+  "description": "Tongkrongan umum: teman desa & kota, pecinta anime/game, semua boleh",
+  "autoRole": "Member",
+  "roles": [
+    {
+      "name": "Admin",
+      "color": "#e74c3c",
+      "hoist": true,
+      "permissions": [
+        "Administrator"
+      ]
+    },
+    {
+      "name": "Moderator",
+      "color": "#e67e22",
+      "hoist": true,
+      "permissions": [
+        "KickMembers",
+        "BanMembers",
+        "ManageMessages",
+        "ModerateMembers",
+        "ManageNicknames"
+      ]
+    },
+    {
+      "name": "Member",
+      "color": "#3498db"
+    },
+    {
+      "name": "Anak Desa",
+      "color": "#27ae60",
+      "self": true
+    },
+    {
+      "name": "Anak Kota",
+      "color": "#7f8c8d",
+      "self": true
+    },
+    {
+      "name": "Pecinta Anime",
+      "color": "#e91e63",
+      "self": true
+    },
+    {
+      "name": "Gamer",
+      "color": "#9b59b6",
+      "self": true
+    },
+    {
+      "name": "Pecinta Film",
+      "color": "#f1c40f",
+      "self": true
+    },
+    {
+      "name": "Pecinta Musik",
+      "color": "#1abc9c",
+      "self": true
+    }
+  ],
+  "categories": [
+    {
+      "name": "╰┈➤ Server Stats",
+      "title": "📊 Statistik Server",
+      "locked": true,
+      "about": "Tiga ruangan paling atas berisi jumlah orang di server. Angkanya berubah sendiri tiap beberapa menit, jadi tidak perlu diklik.",
+      "channels": [
+        {
+          "type": "voice",
+          "name": "👥・Semua: {n}",
+          "stat": "all"
+        },
+        {
+          "type": "voice",
+          "name": "😄・Manusia: {n}",
+          "stat": "humans"
+        },
+        {
+          "type": "voice",
+          "name": "🤖・Bot: {n}",
+          "stat": "bots"
+        }
+      ]
+    },
+    {
+      "name": "╰┈➤ Selamat Datang",
+      "title": "👋 Selamat Datang",
+      "readonly": true,
+      "about": "Mulai dari sini kalau kamu baru datang. Di bagian ini kamu hanya membaca, tidak bisa menulis (kecuali di Tanya Admin).",
+      "channels": [
+        {
+          "type": "announcement",
+          "name": "📢・pengumuman",
+          "desc": "Kabar penting dari admin. Kamu cukup membaca.",
+          "intro": "📢 **Papan Pengumuman**\nDi sini admin memberi kabar penting: acara, aturan baru, atau info server.\n\n✅ Kamu bisa: **membaca** dan **memberi emoji**.\n❌ Kamu tidak bisa menulis di sini (hanya admin).\n\n💡 Biar tidak ketinggalan, nyalakan notifikasi channel ini (ikon lonceng 🔔 di kanan atas)."
+        },
+        {
+          "type": "text",
+          "name": "🚪・pintu-masuk",
+          "desc": "Pintu masuk. Bot menyapa setiap orang baru di sini.",
+          "intro": "👋 **Selamat datang di tongkrongan!**\nIni pintu masuk. Setiap ada orang baru, bot akan menyapa di sini.\n\n**Langkah pertama (cuma 3 menit):**\n1️⃣ Baca {aturan}\n2️⃣ Ambil role di {pilih_role}\n3️⃣ Lihat daftar ruangan di {peta_server}\n4️⃣ Kenalan di {kenalan}\n\nSelamat bersenang-senang! 🎉",
+          "purpose": "welcome"
+        },
+        {
+          "type": "text",
+          "name": "📜・aturan",
+          "desc": "5 aturan gampang supaya semua nyaman. Wajib dibaca.",
+          "intro": "📜 **Aturan Tongkrongan**\nSupaya semua nyaman, ikuti 5 aturan gampang ini ya:\n\n1️⃣ **Sopan.** Bicara baik-baik, seperti ke teman sendiri.\n2️⃣ **Jangan hina orang.** Tidak boleh mengejek soal suku, agama, atau fisik.\n3️⃣ **Jangan spam.** Jangan kirim pesan yang sama berulang-ulang atau promosi tanpa izin.\n4️⃣ **Jangan kirim yang tidak pantas** (konten dewasa, kekerasan, atau yang menjijikkan).\n5️⃣ **Pakai ruangan sesuai namanya.** Foto makanan ke {makan}, meme ke {meme}.\n\n⚠️ Kalau melanggar: diingatkan → dibisukan sementara → dikeluarkan.\n🙋 Ada yang mengganggu kamu? Bilang ke {tanya_admin}.",
+          "key": "aturan"
+        },
+        {
+          "type": "text",
+          "name": "✨・pilih-role",
+          "desc": "Pilih julukan berwarna sesuai kesukaanmu.",
+          "intro": "✨ **Pilih Role (Julukan Warna-warni)**\n\nRole itu seperti **stiker nama** di dadamu. Orang lain jadi tahu kamu suka apa, dan namamu bisa berwarna.\n\n**Cara pakai:**\n👇 Tekan tombol di bawah.\n✅ Tekan sekali = role **dipasang**.\n🔁 Tekan lagi = role **dilepas**.\n\n**Pilihan:**\n🌾 **Anak Desa** — tinggal di desa\n🏙️ **Anak Kota** — tinggal di kota\n🎌 **Pecinta Anime** — suka anime & manga\n🎮 **Gamer** — suka main game\n🎬 **Pecinta Film** — suka film & series\n🎵 **Pecinta Musik** — suka dengar lagu\n\nBoleh pilih lebih dari satu, dan boleh ganti kapan saja. Tidak ada yang salah!",
+          "roleMenu": true,
+          "key": "pilih_role"
+        },
+        {
+          "type": "text",
+          "name": "🧭・peta-server",
+          "desc": "Daftar semua ruangan dan fungsinya. Baca ini kalau bingung.",
+          "intro": "🗺️ **Peta Server**\nBingung ruangan mana untuk apa? Ini daftarnya. 👇\n\n**Klik nama ruangan** (yang berwarna biru) untuk langsung ke sana.\n`#` = ruang tulis-tulis · 🔊 = ruang suara (bicara)",
+          "guide": true,
+          "key": "peta_server"
+        },
+        {
+          "type": "text",
+          "name": "🙋・tanya-admin",
+          "desc": "Bingung atau mau lapor sesuatu? Tulis di sini.",
+          "intro": "🙋 **Tanya Admin**\nBingung cara pakai server? Ada yang mengganggu? Mau melapor sesuatu? Tulis di sini, admin akan membalas.\n\n💡 Tulis dengan jelas, contoh: *\"Kak, cara ambil role gimana?\"*",
+          "readonly": false,
+          "key": "tanya_admin"
+        }
+      ]
+    },
+    {
+      "name": "╰┈➤ Ngobrol Santai",
+      "title": "💬 Ngobrol Santai",
+      "about": "Tempat ngobrol sehari-hari. Semua boleh ikut, tidak perlu jago apa-apa.",
+      "channels": [
+        {
+          "type": "text",
+          "name": "💬・obrolan-santai",
+          "desc": "Ruang ngobrol utama. Apa saja boleh, asal sopan.",
+          "intro": "💬 **Obrolan Santai**\nIni ruang ngobrol utama. Tidak ada tema, apa saja boleh: cerita hari ini, tanya kabar, atau sekadar menyapa.\n\n✅ Boleh: ngobrol apa saja yang sopan.\n❌ Jangan: spam atau bahas hal yang membuat orang tidak nyaman.\n\n💡 Bingung mau mulai? Ketik: *\"Halo! Hari ini kalian ngapain aja?\"*"
+        },
+        {
+          "type": "text",
+          "name": "👋・kenalan",
+          "desc": "Baru gabung? Perkenalkan dirimu di sini.",
+          "intro": "👋 **Ruang Kenalan**\nBaru gabung? Perkenalkan dirimu di sini! Copy dan isi ya:\n\n```\nNama panggilan   :\nAsal (desa/kota) :\nSuka apa         :\nSalam untuk semua:\n```\nContoh: *\"Aku Budi, dari desa, suka main game dan nonton anime. Salam kenal semuanya!\"* 😄",
+          "key": "kenalan"
+        },
+        {
+          "type": "text",
+          "name": "🍚・makan-makan",
+          "desc": "Pamer makanan & minuman, atau tanya enaknya makan apa.",
+          "intro": "🍚 **Makan-Makan**\nPamerkan makananmu! Kirim foto makanan atau minuman, atau tanya *\"makan apa ya hari ini?\"*.\n\n💡 Tulis juga nama makanannya dan rasanya, biar teman-teman ikut ngiler 🤤",
+          "key": "makan"
+        },
+        {
+          "type": "text",
+          "name": "😹・meme-receh",
+          "desc": "Gambar dan video lucu. Kirim yang bikin ketawa.",
+          "intro": "😹 **Meme Receh**\nTempat gambar dan video lucu. Kirim yang bikin ketawa!\n\n✅ Boleh: meme, gambar lucu, stiker.\n❌ Jangan: meme yang menghina orang atau yang tidak pantas.\n\n💡 Meme lama pun boleh, asal lucu.",
+          "key": "meme"
+        },
+        {
+          "type": "text",
+          "name": "📸・galeri-harian",
+          "desc": "Bagi foto: pemandangan, hewan, jalan-jalan, kegiatan hari ini.",
+          "intro": "📸 **Galeri Harian**\nTempat berbagi foto: pemandangan, hewan peliharaan, jalan-jalan, atau kegiatan hari ini.\n\n💡 Tambah keterangan singkat, misal: *\"Sunset di sawah dekat rumah 🌅\"*\n⚠️ Jangan kirim foto orang lain tanpa izin ya."
+        },
+        {
+          "type": "text",
+          "name": "🫂・curhat",
+          "desc": "Mau cerita atau lagi sedih? Teman-teman siap mendengarkan.",
+          "intro": "🫂 **Curhat**\nPunya cerita atau lagi sedih? Boleh cerita di sini. Teman-teman akan mendengarkan.\n\n✅ Boleh: bercerita, minta semangat.\n🤝 Yang membaca: dengarkan dengan baik, jangan mengejek, jangan menyebarkan cerita orang.\n⚠️ Kalau terasa sangat berat, bicaralah juga ke orang terdekat atau tenaga profesional ya. Kamu berharga. 💙"
+        },
+        {
+          "type": "forum",
+          "name": "🧠・tanya-jawab",
+          "desc": "Punya pertanyaan apa saja? Buat 'post' baru dan tunggu jawaban.",
+          "topic": "Cara pakai: klik 'New Post', beri judul pertanyaanmu, lalu tulis detailnya. Teman-teman akan menjawab. Satu post = satu pertanyaan."
+        }
+      ]
+    },
+    {
+      "name": "╰┈➤ Hobi & Hiburan",
+      "title": "🎌 Hobi & Hiburan",
+      "about": "Bahas hal yang kamu suka: anime, game, film, musik, sampai karya buatan sendiri.",
+      "channels": [
+        {
+          "type": "text",
+          "name": "🎌・anime-manga",
+          "desc": "Bahas anime, manga, karakter favorit, dan rekomendasi.",
+          "intro": "🎌 **Anime & Manga**\nBahas anime, manga, dan karakter favorit. Kasih rekomendasi juga boleh!\n\n⚠️ **Spoiler:** kalau mau membocorkan cerita, tutup dulu supaya tidak merusak kejutan orang lain.\nCaranya: tulis `||` sebelum dan sesudah teks, contoh `||tokoh itu meninggal||`. Teks jadi tersembunyi sampai diklik.\n\n💡 Contoh: *\"Ada rekomendasi anime santai untuk ditonton malam hari?\"*"
+        },
+        {
+          "type": "text",
+          "name": "🎮・obrolan-game",
+          "desc": "Bahas game apa saja: HP, PC, atau konsol.",
+          "intro": "🎮 **Obrolan Game**\nBahas game apa saja: di HP, PC, atau konsol. Cerita seru, tips, atau keluh kesah karena kalah. 😅\n\n💡 Sebut nama gamenya biar orang tahu, misal: *\"Ada yang main Mobile Legends?\"*"
+        },
+        {
+          "type": "text",
+          "name": "🤝・cari-teman-main",
+          "desc": "Cari teman untuk main game bareng.",
+          "intro": "🤝 **Cari Teman Main**\nMau main game tapi sendirian? Ajak teman di sini!\n\nCopy dan isi:\n```\nGame                  :\nJam main              :\nButuh berapa orang    :\nSantai atau serius    :\n```\nLalu masuk ke ruang suara 🔊 **Main Bareng** kalau mau ngobrol sambil main."
+        },
+        {
+          "type": "text",
+          "name": "🎬・film-series",
+          "desc": "Bahas film, serial, dan drama yang kamu tonton.",
+          "intro": "🎬 **Film & Series**\nBahas film, serial, atau drama yang kamu tonton. Rekomendasi juga boleh!\n\n⚠️ Sama seperti anime, **tutup spoiler** dengan `||seperti ini||`.\n💡 Contoh: *\"Habis nonton film horor kemarin, seram banget!\"*"
+        },
+        {
+          "type": "text",
+          "name": "🎵・musik",
+          "desc": "Bagikan lagu kesukaanmu (judul + link).",
+          "intro": "🎵 **Musik**\nBagikan lagu kesukaanmu! Kirim judul dan link (YouTube/Spotify).\n\n💡 Contoh: *\"Lagi suka lagu ini, enak buat santai: (link)\"*\nℹ️ Mau minta lagu diputar di ruang suara? Pakai {minta_lagu}."
+        },
+        {
+          "type": "text",
+          "name": "🎨・karya-kita",
+          "desc": "Pamerkan hasil karyamu: gambar, edit, tulisan, masakan.",
+          "intro": "🎨 **Karya Kita**\nPunya hasil karya sendiri? Gambar, edit foto/video, tulisan, atau masakan buatanmu? Pamerkan di sini!\n\n✅ Yang kamu kirim harus **buatanmu sendiri**.\n💬 Teman lain: beri komentar yang baik dan menyemangati. Kritik boleh, tapi yang sopan."
+        },
+        {
+          "type": "text",
+          "name": "😁・bahan-sticker",
+          "desc": "Kirim gambar atau foto lucu untuk diusulkan jadi stiker.",
+          "intro": "😁 **Bahan Stiker**\nTempat mengumpulkan gambar yang bagus dijadikan **stiker** (gambar yang bisa dikirim saat ngobrol, seperti emoji tapi lebih besar).\n\n**Cara kirim:**\n1️⃣ Kirim **satu gambar per pesan**.\n2️⃣ Pilih yang jelas dan ekspresinya lucu (kaget, ketawa, dan sebagainya).\n3️⃣ Kalau ada, tulis ide teksnya.\n\n✅ Boleh: gambar buatanmu sendiri, atau teman yang sudah **mengizinkan**.\n❌ Jangan: foto orang tanpa izin, atau gambar yang tidak pantas.\n\n👍 Beri emoji pada gambar yang kamu suka. Yang paling disukai bisa diusulkan jadi stiker server."
+        }
+      ]
+    },
+    {
+      "name": "╰┈➤ Info Seru",
+      "title": "🔔 Info Seru",
+      "about": "Info dan tontonan menarik yang dibagikan anggota.",
+      "channels": [
+        {
+          "type": "text",
+          "name": "🎁・gratisan",
+          "desc": "Info game, aplikasi, atau barang yang lagi gratis.",
+          "intro": "🎁 **Gratisan**\nInfo game, aplikasi, atau barang yang lagi **gratis** (diskon atau promo juga boleh).\n\n💡 Tulis: nama barangnya, sampai kapan gratis, dan linknya.\n⚠️ Hati-hati link palsu. Pastikan dari situs resmi."
+        },
+        {
+          "type": "text",
+          "name": "📺・video-seru",
+          "desc": "Bagikan video menarik dari YouTube, TikTok, dan lainnya.",
+          "intro": "📺 **Video Seru**\nBagikan video menarik dari YouTube, TikTok, atau tempat lain yang menurutmu layak ditonton.\n\n💡 Tulis satu kalimat tentang videonya agar orang tertarik klik."
+        },
+        {
+          "type": "text",
+          "name": "🍿・film-bioskop",
+          "desc": "Info film yang akan atau sedang tayang di bioskop. Tulis sumbernya.",
+          "intro": "🍿 **Film Bioskop**\nInfo film yang akan atau sedang tayang di bioskop: tanggal tayang, trailer, dan poster.\n\n**Cara kirim info:**\n```\nJudul film              :\nTanggal tayang          :\nSumber / link           :\nResmi atau kabar burung :\n```\n⚠️ **Selalu tulis sumbernya.** Kabar yang belum resmi harus ditandai *kabar burung* supaya tidak menyesatkan orang.\n🤫 Bocoran cerita (spoiler) tutup dengan `||seperti ini||`."
+        }
+      ]
+    },
+    {
+      "name": "╰┈➤ Voice & Musik",
+      "title": "🔊 Voice & Musik",
+      "about": "Ngobrol pakai suara. Klik ruangan 🔊 untuk masuk, lalu pakai mic atau headset.",
+      "channels": [
+        {
+          "type": "text",
+          "name": "🎤・chat-voice",
+          "desc": "Ruang tulisan untuk yang sedang ada di ruang suara.",
+          "intro": "🎤 **Chat Voice**\nIni ruang tulisan untuk orang yang sedang ada di ruang suara 🔊. Cocok untuk kirim link atau gambar, atau chat kalau tidak bisa bicara (misal mic rusak atau sedang di tempat ramai).\n\n💡 Tidak perlu masuk ruang suara untuk menulis di sini."
+        },
+        {
+          "type": "text",
+          "name": "🎵・minta-lagu",
+          "desc": "Minta lagu diputar bot musik di ruang suara.",
+          "intro": "🎵 **Minta Lagu**\nTempat meminta lagu diputar di ruang suara oleh bot musik.\n\n⚠️ Ruangan ini baru berfungsi kalau **bot musik sudah dipasang** oleh admin.\n**Cara umumnya:** masuk dulu ke ruang suara 🔊, lalu ketik perintah bot di sini, misal `/play judul lagu`. Perintah bisa berbeda tiap bot.",
+          "key": "minta_lagu"
+        },
+        {
+          "type": "voice",
+          "name": "➕・Buat Ruangan",
+          "desc": "Masuk ke sini untuk dibuatkan ruang suara pribadi (butuh bot TempVoice)."
+        },
+        {
+          "type": "voice",
+          "name": "😌・Santai",
+          "desc": "Ruang suara untuk ngobrol santai dan nongkrong."
+        },
+        {
+          "type": "voice",
+          "name": "🎮・Main Bareng 1",
+          "desc": "Ruang suara untuk main game bareng."
+        },
+        {
+          "type": "voice",
+          "name": "🎮・Main Bareng 2",
+          "desc": "Ruang suara cadangan kalau yang pertama penuh."
+        },
+        {
+          "type": "stage",
+          "name": "🏫・Aula",
+          "desc": "Untuk acara: satu orang bicara, yang lain mendengarkan. Mau bicara? Angkat tangan ✋."
+        }
+      ]
+    },
+    {
+      "name": "╰┈➤ Main Bot",
+      "title": "🤖 Main Bot",
+      "about": "Bermain dengan bot. Ruangan ini baru berfungsi kalau botnya sudah dipasang admin.",
+      "channels": [
+        {
+          "type": "text",
+          "name": "🤖・perintah-bot",
+          "desc": "Tempat mencoba perintah bot supaya ruangan lain tidak ramai.",
+          "intro": "🤖 **Perintah Bot**\nTempat mencoba perintah bot supaya ruangan lain tidak ramai.\n\n💡 Perintah bot biasanya diawali `/` (garis miring). Ketik `/` lalu pilih perintah yang muncul."
+        },
+        {
+          "type": "text",
+          "name": "👾・mudae",
+          "desc": "Game mengoleksi karakter anime. Ketik $help untuk mulai.",
+          "intro": "👾 **Mudae**\nGame mengoleksi karakter anime.\n• Ketik `$help` untuk melihat semua perintah.\n• Ketik `$wa` untuk memanggil karakter.\n• Klik emoji pada karakter untuk mengambilnya!"
+        },
+        {
+          "type": "text",
+          "name": "🪙・dank-memer",
+          "desc": "Game ekonomi dan hiburan (butuh bot Dank Memer).",
+          "intro": "🪙 **Dank Memer**\nGame ekonomi dan hiburan.\n\n⚠️ Baru berfungsi kalau bot **Dank Memer sudah dipasang** oleh admin.\n💡 Ketik `/` lalu pilih perintahnya untuk mencoba."
+        }
+      ]
+    },
+    {
+      "name": "╰┈➤ Tempat anta brantah",
+      "title": "🌙 Tempat anta brantah",
+      "about": "Tempat sepi untuk beristirahat.",
+      "channels": [
+        {
+          "type": "voice",
+          "name": "💤・Dunia Mimpi",
+          "desc": "Ruang suara untuk istirahat atau AFK (pergi sebentar). Tidak perlu bicara."
+        }
+      ]
+    },
+    {
+      "name": "╰┈➤ Staff",
+      "private": [
+        "Admin",
+        "Moderator"
+      ],
+      "channels": [
+        {
+          "type": "text",
+          "name": "🔒・staff-chat",
+          "desc": "Obrolan khusus admin dan moderator."
+        },
+        {
+          "type": "text",
+          "name": "📋・mod-log",
+          "desc": "Catatan kejadian moderasi (diisi bot log)."
+        }
+      ]
+    }
+  ]
+}

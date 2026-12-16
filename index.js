@@ -6,7 +6,10 @@ const {
   EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle,
 } = require('discord.js');
 
-const { readState, writeState, guildState } = require('./utils/state');
+const { readState, writeState, guildState, updateGuildState } = require('./utils/state');
+
+// Bot jalan tanpa pengawasan: jangan sampai satu error kecil mematikan proses
+process.on('unhandledRejection', (e) => console.error('Unhandled rejection:', e));
 const { startFeedSchedulers } = require('./modules/feeds');
 const { registerTempVoice } = require('./modules/tempVoice');
 const { postTicketPanel, registerTickets } = require('./modules/tickets');
@@ -167,6 +170,14 @@ async function applyTemplate(guild, tpl, only) {
 
     // 3) pesan panduan, role menu, dan panel tiket
     gs.keys = { ...(gs.keys ?? {}), ...Object.fromEntries(Object.entries(byKey).map(([k, v]) => [k, v.id])) };
+    if (!only?.length) {
+      const FEATURE_KEYS = {
+        buat_ruangan: 'TempVoice', mod_log: 'Mod-log', bantuan_lapor: 'Tiket',
+        film_bioskop: 'Feed film', gratisan: 'Feed game gratis', rilis_anime: 'Feed anime', saran_server: 'Auto-react saran',
+      };
+      const missing = Object.entries(FEATURE_KEYS).filter(([k]) => !gs.keys[k]).map(([, v]) => v);
+      if (missing.length) notes.push(`ℹ️ Fitur ini tidak aktif karena template tidak punya channel-nya: ${missing.join(', ')}. Coba template \`komunitas-gemini\`.`);
+    }
     const fill = (t = '') => t.replace(/\{(\w+)\}/g, (_, k) => (byKey[k] ? `<#${byKey[k].id}>` : k));
     const selfRoles = [...roleMap.values()].filter((r) => gs.selfRoles.includes(r.id));
     for (const { items } of all) {
@@ -183,7 +194,11 @@ async function applyTemplate(guild, tpl, only) {
       }
     }
   } finally {
-    writeState(state);
+    // Gabungkan hanya field milik setup ke state TERBARU, supaya tiket/TempVoice/feed yang
+    // ditulis modul lain selama setup berjalan tidak tertimpa.
+    updateGuildState(guild.id, (cur) => {
+      for (const k of ['channels', 'roles', 'selfRoles', 'stats', 'welcome', 'autoRole', 'keys']) cur[k] = gs[k];
+    });
   }
 
   await updateStats(guild);

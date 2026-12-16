@@ -63,9 +63,10 @@ Bot publik Discord mungkin tidak menyediakan jadwal bioskop Indonesia dengan sin
 
 - **Intents Discord:** aktifkan `Server Members Intent` dan `Message Content Intent` di Discord Developer Portal. Fitur welcome/auto-role dan pengambilan anggota membutuhkan member intent; auto-react dan mod-log pesan membutuhkan akses event/pesan yang sesuai.
 - **Izin bot:** berikan izin minimum yang diperlukan. ZeroBot memerlukan izin untuk mengelola channel dan role, mengirim pesan/embed, membaca riwayat, menambahkan reaksi, serta mengelola/memindahkan voice channel untuk fitur yang digunakan. Posisi role bot harus di atas role yang akan dikelolanya. Jangan memakai `Administrator` sebagai jalan pintas tanpa meninjau risikonya.
+- **Privasi mod-log:** pesan dari channel yang namanya mengandung `curhat` atau `staff-chat`, channel yang namanya diawali `tiket-`, serta channel mod-log itu sendiri tidak diteruskan ke mod-log. Hindari mengganti pola nama channel privat tersebut tanpa meninjau `modules/community.js`.
 - **`/undo-setup` bersifat destruktif:** command ini menghapus channel dan role yang tercatat sebagai buatan ZeroBot untuk guild tersebut, termasuk resource TempVoice/tiket yang dilacak. Pastikan state tersedia dan periksa server sebelum mengonfirmasi `yakin: true`.
 - **Jangan commit rahasia:** `.env` berisi token/API key dan tidak boleh dibagikan. Simpan hanya `.env.example` berisi nama variabel/contoh kosong; jangan pernah menaruh token aktif di README, source code, issue, atau log.
-- **Feed bukan layanan terpisah:** film memerlukan `TMDB_API_KEY`; tanpa key, sinkronisasi film dilewati. Game dan anime mengambil data dari layanan eksternal GamerPower dan AniList. Kegagalan jaringan/API dapat membuat feed tertunda atau tidak terkirim.
+- **Feed bukan layanan terpisah:** film memerlukan `TMDB_API_KEY`; tanpa key, sinkronisasi film dilewati. Game dan anime mengambil data dari layanan eksternal GamerPower dan AniList. Feed anime hanya memilih anime asal Jepang yang non-dewasa dan mencapai ambang popularitas. Kegagalan jaringan/API dapat membuat feed tertunda atau tidak terkirim.
 - **Jangan mengandalkan channel state sebagai backup:** resource yang sudah dibuat tetap ada di Discord, tetapi tanpa `data/state.json` ZeroBot dapat kehilangan kemampuan mengenali, memperbarui, atau membersihkannya.
 
 ## 3. Kebutuhan dan konfigurasi
@@ -73,7 +74,8 @@ Bot publik Discord mungkin tidak menyediakan jadwal bioskop Indonesia dengan sin
 - **Node.js 22+ disarankan.** `package.json` saat ini mendeklarasikan `engines.node` minimal `>=18`.
 - npm.
 - Aplikasi bot Discord dengan token dan Application ID.
-- `TMDB_API_KEY` opsional untuk feed film.
+- `TMDB_API_KEY` opsional untuk feed film. Pakai **API Key (v3)** dari themoviedb.org, bukan Read Access Token.
+- `ANILIST_MIN_POPULARITY` opsional untuk ambang popularitas anime; default `20000`.
 
 Buat `.env` dari `.env.example`, lalu isi nilai secara lokal:
 
@@ -82,9 +84,10 @@ DISCORD_TOKEN=
 CLIENT_ID=
 GUILD_ID=
 TMDB_API_KEY=
+ANILIST_MIN_POPULARITY=20000
 ```
 
-`GUILD_ID` opsional: jika diisi, slash command didaftarkan ke satu server untuk pengujian; jika kosong, command didaftarkan secara global. `DISCORD_TOKEN`, `CLIENT_ID`, dan `TMDB_API_KEY` jangan dimasukkan ke Git.
+`GUILD_ID` dan `ANILIST_MIN_POPULARITY` opsional: `GUILD_ID` membatasi pendaftaran slash command ke satu server untuk pengujian (tanpa nilai ini, command didaftarkan secara global); `ANILIST_MIN_POPULARITY` mengatur popularitas minimum anime dan default-nya `20000`. Nilai `DISCORD_TOKEN`, `CLIENT_ID`, `TMDB_API_KEY`, dan URL webhook jangan dimasukkan ke Git.
 
 ### Menjalankan
 
@@ -103,7 +106,7 @@ Pastikan `.env` sudah diisi sebelum menjalankan `deploy` atau bot. Untuk pengemb
 - `/setup template:<nama> [hanya:<kata-kategori>]` — membuat role, kategori, channel, dan panel yang didefinisikan template. `hanya` opsional; pisahkan beberapa kata dengan koma, misalnya `welcome,notify`.
 - `/undo-setup yakin:true` — menghapus resource yang dilacak sebagai buatan ZeroBot. Hanya gunakan setelah memeriksa dampaknya.
 
-`/setup` dan `/undo-setup` hanya untuk Administrator. Nama template yang tersedia dibaca dari file `.json` di folder `templates/` saat command didaftarkan.
+`/setup` dan `/undo-setup` hanya untuk Administrator. Nama template yang tersedia dibaca dari file `.json` di folder `templates/` saat command didaftarkan. Pada setup penuh, ZeroBot juga memberi catatan jika template tidak menyediakan channel yang dibutuhkan fitur seperti TempVoice, tiket, mod-log, atau feed; template `komunitas-gemini` mencakup channel fitur tersebut.
 
 ### Menyesuaikan template
 
@@ -128,7 +131,7 @@ Properti yang digunakan template mencakup:
 ZeroBot/
 ├── .env                          # lokal saja; token dan API key, jangan commit
 ├── .env.example                  # contoh nama variabel tanpa rahasia
-├── .gitignore                    # mengecualikan .env, node_modules, dan state runtime
+├── .gitignore                    # mengecualikan .env, node_modules, dan state runtime; jangan isi token aktif di .env.example
 ├── deploy-commands.js            # registrasi slash command dari template
 ├── index.js                      # entry point dan handler setup/undo/welcome/stats
 ├── index - Copy.js               # salinan file lama; bukan entry point package
@@ -143,8 +146,8 @@ ZeroBot/
 │   └── community.js              # auto-react saran dan mod-log
 └── templates/
     ├── gaming-mini.json          # template gaming
-    ├── komunitas.json            # template komunitas v1/arsip
-    └── komunitas-gemini.json     # template komunitas v2
+    ├── komunitas.json            # v1: struktur dasar, tidak mencakup semua fitur bot
+    └── komunitas-gemini.json     # v2: mencakup channel untuk semua fitur
 ```
 
 `index - Copy.js` tidak digunakan sebagai entry point (`package.json` memakai `index.js`). Pertahankan hanya jika memang dibutuhkan sebagai arsip; jangan mengedit salinannya dengan asumsi perubahan akan dijalankan.

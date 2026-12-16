@@ -1,6 +1,15 @@
 const { Events, EmbedBuilder } = require('discord.js');
 const { readState } = require('../utils/state');
 
+// Channel yang isinya tidak boleh disalin ke mod-log (privat/sensitif)
+const NO_LOG = /curhat|staff-chat|^tiket-/i;
+function shouldSkipLog(guild, channel) {
+  if (!channel) return false;
+  const gs = readState()[guild.id];
+  if (gs?.keys?.mod_log === channel.id) return true; // jangan mencatat log di dalam mod-log
+  return NO_LOG.test(channel.name ?? '');
+}
+
 async function sendModLog(guild, embed) {
   const gs = readState()[guild.id];
   const chId = gs?.keys?.mod_log;
@@ -23,6 +32,7 @@ function registerCommunity(client) {
   // Log pesan dihapus
   client.on(Events.MessageDelete, async (msg) => {
     if (!msg.guild || msg.author?.bot) return;
+    if (shouldSkipLog(msg.guild, msg.channel)) return;
     const content = msg.content?.slice(0, 1000) || '*(tanpa teks / pesan lama tidak ada di cache)*';
     const embed = new EmbedBuilder()
       .setColor(0xe74c3c)
@@ -42,7 +52,8 @@ function registerCommunity(client) {
 
   // Log pesan diedit
   client.on(Events.MessageUpdate, async (oldMsg, newMsg) => {
-    if (!newMsg.guild || newMsg.author?.bot) return;
+    if (!newMsg.guild || !newMsg.author || newMsg.author.bot) return;
+    if (shouldSkipLog(newMsg.guild, newMsg.channel)) return;
     if (oldMsg.content === newMsg.content) return; // abaikan update auto-embed link
 
     const embed = new EmbedBuilder()

@@ -115,11 +115,12 @@ async function syncAnime(guild) {
   if (!ch?.isTextBased()) return;
 
   const now = Math.floor(Date.now() / 1000);
-  const oneHourAgo = now - 3600;
+  const oneHourAgo = now - 3900; // jendela 65 menit: tumpang tindih 5 menit agar tidak ada yang terlewat (duplikat dicegah lewat ID)
+  const MIN_POPULARITY = Number(process.env.ANILIST_MIN_POPULARITY) || 20000; // hanya anime yang cukup populer
 
   const query = `
     query ($from: Int, $to: Int) {
-      Page(page: 1, perPage: 15) {
+      Page(page: 1, perPage: 50) {
         airingSchedules(airingAt_greater: $from, airingAt_lesser: $to, sort: TIME_DESC) {
           id
           episode
@@ -129,6 +130,8 @@ async function syncAnime(guild) {
             siteUrl
             coverImage { large }
             isAdult
+            popularity
+            countryOfOrigin
           }
         }
       }
@@ -146,7 +149,10 @@ async function syncAnime(guild) {
   const schedules = json?.data?.Page?.airingSchedules ?? [];
 
   const posted = new Set(gs.posted?.anime ?? []);
-  const fresh = schedules.filter((a) => !a.media?.isAdult && !posted.has(a.id)).slice(0, 5);
+  const fresh = schedules
+    .filter((a) => !a.media?.isAdult && !posted.has(a.id))
+    .filter((a) => a.media?.countryOfOrigin === 'JP' && (a.media?.popularity ?? 0) >= MIN_POPULARITY)
+    .slice(0, 5);
   if (!fresh.length) return;
 
   for (const a of fresh) {
